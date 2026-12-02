@@ -3,6 +3,7 @@ description: DokuWiki with Bootstrap3 and curated plugins
 version: 0.1.16
 slug: dokuwiki
 url: https://github.com/bennvan/hassio-dokuwiki
+image: ghcr.io/bennvan/hassio-dokuwiki
 arch:
   - amd64
 startup: application

@@ -11,7 +11,8 @@ on a separate port (8080 by default); it does not use Home Assistant ingress.
 After this repository has been published:
 
 1. Add `https://github.com/bennvan/hassio-dokuwiki` to the add-on store's repositories.
-2. Install DokuWiki. Home Assistant builds the image from the pinned sources.
+2. Install DokuWiki. With `image` configured, Home Assistant downloads the published
+   image; otherwise it builds from the pinned sources.
 3. Start it and open the web interface on port 8080 (or your chosen mapped port).
 4. Complete `/install.php` to choose the wiki name, administrator and access policy.
 
@@ -81,61 +82,4 @@ its remote API access is disabled until the owner enables and configures it.
 Plugins that use external services (for example the diagram editor) still need
 those services; pinning packaged code does not make the wiki fully offline.
 
-## Maintaining releases
-
-Core and plugin code is downloaded at build time. This repository tracks source
-commits, archive checksums, build scripts and defaults, rather than duplicate Git
-repositories or installed source trees. The 47 external component archives have
-been matched against the tested development code. The manifest is
-`dokuwiki/sources.inventory.json`; `dokuwiki/source-review.json` records the initial
-review. Bundled components retain their licences and attribution in the image.
-
-1. Update and test the development wiki, committing and pushing your own plugins
-   in their respective repositories as usual.
-2. Refresh the source inventory using the development wiki's actual path:
-
-   ```sh
-   python3 dokuwiki/tools/sources.py inventory --wiki /path/to/development/dokuwiki
-   ```
-
-   Its location does not need any particular relationship to this repository.
-   Unchanged verified entries retain their archive pins. Changed entries require
-   review and a downloadable archive pinned to the exact tested commit, its SHA256
-   and installed tree hash. A floating `master`/`latest` download is not a release pin.
-3. Review the manifest diff. Set verified archive fields only after matching the
-   downloaded archive against the installed code. For a core update, also update
-   the core constants/version check in `sources.py`. For a PHP update, change its
-   version and digest in the Dockerfile, then rebuild and test.
-4. Run the checks below, build the image, and run the disposable smoke test.
-5. Bump the version in `dokuwiki/config.yaml`, the Dockerfile label and
-   `compose.yaml`; add release notes in `dokuwiki/CHANGELOG.md` and commit/push.
-   Home Assistant discovers the version change and builds it during the update.
-
-```sh
-python3 -B -m unittest discover -s tests -v
-python3 dokuwiki/tools/sources.py check-release
-docker compose build
-python3 -B tests/smoke.py --image hassio-dokuwiki:0.1.16
-```
-
-The smoke test creates synthetic accounts/content in temporary Docker volumes and
-removes them afterwards. It checks setup, editing, avatar resizing, uploads,
-private media ACLs, byte ranges, Approve, authenticated MCP, proxy handling,
-CSS/JavaScript compilation, container replacement and stopped backup/restore.
-It does not replace a Home Assistant installation/update test or visual testing
-of every plugin feature.
-
-Base images are digest-pinned. OS packages receive the Debian repository's current
-updates at build time, so this is not a claim of bit-for-bit identical image
-rebuilds. Changing an upstream archive's bytes causes verification to fail rather
-than silently installing different code.
-
-Optional inspection without Docker:
-
-```sh
-python3 dokuwiki/tools/sources.py assemble --archive-cache dokuwiki/.cache --output dokuwiki/.build/review-new
-```
-
-The output must be a new directory. Generated `.build/`, `.cache/` and `.preview/`
-files are ignored by Git; they must not be committed. `prepare` can also create a
-local source preview, but release builds always use verified remote archives.
+Maintainer instructions: [Preparing and publishing releases](RELEASING.md).
