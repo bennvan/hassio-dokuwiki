@@ -131,3 +131,19 @@ SPLRegistry is bundled but disabled by default on both fresh installations and
 updates. Enable it in Extension Manager when using the SPL Registry integration.
 An explicit enabled/disabled choice in persistent configuration takes precedence
 over this default. Its Tag, Approve and SQLite dependencies are already bundled.
+
+## Timezone
+
+PHP uses the timezone Home Assistant supplies through `TZ`. No DokuWiki setting
+or approval database migration is needed. The add-on applies the timezone each
+time it starts, including daylight-saving rules. Restart the add-on after a Home
+Assistant timezone change. Invalid timezone names stop startup with an error.
+
+For standalone Compose, set `TZ` explicitly, for example:
+
+```sh
+TZ=Australia/Sydney docker compose up -d
+```
+
+Without `TZ`, standalone containers use UTC. Previously cached page output may
+still contain UTC dates; reload affected pages with `?purge=true` to regenerate it.

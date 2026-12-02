@@ -2,6 +2,16 @@
 set -eu
 # Never silently write the wiki into an ephemeral /share directory.
 mountpoint -q /share || { echo 'A persistent /share mount is required.' >&2; exit 1; }
+# Supervisor supplies TZ; PHP otherwise defaults to UTC even when TZ is set.
+php <<'PHP' > /usr/local/etc/php/conf.d/zz-timezone.ini
+<?php
+$timezone = getenv('TZ') ?: 'UTC';
+if (!in_array($timezone, DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC), true)) {
+    fwrite(STDERR, "Invalid TZ: use an IANA timezone such as Australia/Sydney.\n");
+    exit(1);
+}
+echo 'date.timezone = "' . $timezone . '"' . PHP_EOL;
+PHP
 if [ -f /share/dokuwiki/.hassio-dokuwiki-v1 ]; then
     php /opt/dokuwiki-runtime/init-storage.php
 else

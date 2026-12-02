@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.17 — 2026-12-02
+
+- Apply Home Assistant’s timezone to PHP at startup, fixing approval and other
+  wiki date displays that previously used UTC. Daylight saving follows the zone.
+- Allow standalone Compose users to set `TZ`; default to UTC when unset.
+
+Stored timestamps, approval records and persistent settings are unchanged.
+Refresh cached wiki pages if previously rendered dates still show UTC.
+
 ## 0.1.16 — 2026-12-02
 
 - Support custom icon colours in BootsWrapper callouts, card thumbnails and other
