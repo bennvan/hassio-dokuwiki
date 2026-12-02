@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.16 — 2026-12-02
+
+- Support custom icon colours in BootsWrapper callouts, card thumbnails and other
+  components using the shared icon renderer, e.g. `fa:broom?64&color=#005387`.
+- Apply the icon colour in browser and PDF output without changing the title,
+  border or background colour. Existing defaults and icon sizing are preserved.
+
+Existing settings and content are unchanged.
+
 ## 0.1.15 — 2026-11-24
 
 - Darken BootsWrapper light badges to `#ebebeb`.

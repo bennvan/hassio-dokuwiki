@@ -49,13 +49,13 @@
     },
     {
       "path": "lib/plugins/bootswrapper",
-      "tree_sha256": "5d1eb48034a1cfbbaddd21855bc9200bf5c6ee164b1761e3204cd867c79f4dd0",
+      "tree_sha256": "22c97de9e1c82e7dfb6a1a39fe21d8fecabd7db263a238195c50f6877385484e",
       "repository": "https://github.com/bennvan/dokuwiki-plugin-bootswrapper.git",
-      "commit": "39937e8239d17e27421ac9b5c194a048fda3fe17",
+      "commit": "1c2c8bf2a6f4176905297b31b9fe663a1c089aae",
       "worktree_clean": true,
       "status": "archive-verified-against-installed-code",
-      "archive_url": "https://api.github.com/repos/bennvan/dokuwiki-plugin-bootswrapper/zipball/39937e8239d17e27421ac9b5c194a048fda3fe17",
-      "archive_sha256": "414de3bb591431a95c6abed9d428dcb87a872b508b34b0b5296b287f687eed65"
+      "archive_url": "https://api.github.com/repos/bennvan/dokuwiki-plugin-bootswrapper/zipball/1c2c8bf2a6f4176905297b31b9fe663a1c089aae",
+      "archive_sha256": "e9247a2892bb54ef6842457ecb2bfab7122ab6bae7bd95461464ce3a2b015000"
     },
     {
       "path": "lib/plugins/bureaucracy",
