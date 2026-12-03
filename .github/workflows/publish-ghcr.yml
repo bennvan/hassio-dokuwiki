@@ -1,0 +1,130 @@
+name: Publish GHCR image
+
+on:
+  push:
+    branches: [main]
+    paths: [dokuwiki/config.yaml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Finish a release before starting another; never cancel a push halfway through.
+concurrency:
+  group: publish-ghcr
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    outputs:
+      publish: ${{ steps.release.outputs.publish }}
+      version: ${{ steps.release.outputs.version }}
+      image: ${{ steps.release.outputs.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Read and validate release version
+        id: release
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re, subprocess
+          def version(text):
+              match = re.search(r'^version: ([0-9]+\.[0-9]+\.[0-9]+)\s*$', text, re.M)
+              if not match:
+                  raise SystemExit('Expected a plain version in dokuwiki/config.yaml')
+              return match[1]
+          config = pathlib.Path('dokuwiki/config.yaml').read_text()
+          current = version(config)
+          before = os.environ.get('BEFORE', '')
+          publish = True
+          if os.environ['EVENT_NAME'] == 'push' and before and set(before) != {'0'}:
+              old = subprocess.check_output(['git', 'show', before + ':dokuwiki/config.yaml'], text=True)
+              publish = version(old) != current
+          image = 'ghcr.io/bennvan/hassio-dokuwiki'
+          if not re.search(r'^image: ' + re.escape(image) + r'\s*$', config, re.M):
+              raise SystemExit('Unexpected add-on image destination')
+          if publish:
+              expected = {
+                  'dokuwiki/Dockerfile': 'org.opencontainers.image.version="' + current + '"',
+                  'compose.yaml': 'image: hassio-dokuwiki:' + current + '\n',
+                  'dokuwiki/CHANGELOG.md': '## ' + current + ' — ',
+              }
+              for file, marker in expected.items():
+                  if marker not in pathlib.Path(file).read_text():
+                      raise SystemExit('Release version missing or inconsistent in ' + file)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write(f'publish={str(publish).lower()}\nversion={current}\nimage={image}:{current}\n')
+          if not publish:
+              print('Version unchanged; no image will be published.')
+          PY
+
+  publish:
+    needs: release
+    if: needs.release.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ${{ needs.release.outputs.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify source pins and packaging
+        run: |
+          python3 -B dokuwiki/tools/sources.py check-release
+          python3 -B -m unittest discover -s tests -v
+      - name: Log in to GHCR
+        env:
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GHCR_USER" --password-stdin
+      - name: Refuse to overwrite a published version
+        run: |
+          if docker manifest inspect "$IMAGE" >/dev/null 2>manifest-error.txt; then
+            echo "::error::$IMAGE already exists. Bump the version instead of overwriting it."
+            exit 1
+          fi
+          if ! grep -Eqi 'manifest unknown|manifest_unknown|name unknown|name_unknown|no such manifest' manifest-error.txt; then
+            cat manifest-error.txt >&2
+            echo '::error::Could not confirm that the version tag is unused.'
+            exit 1
+          fi
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build and load the image for testing
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ./dokuwiki
+          platforms: linux/amd64
+          load: true
+          push: false
+          tags: ${{ needs.release.outputs.image }}
+          labels: |
+            io.hass.version=${{ needs.release.outputs.version }}
+            io.hass.type=addon
+            io.hass.arch=amd64
+            org.opencontainers.image.version=${{ needs.release.outputs.version }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Test the built image with disposable data
+        run: python3 -B tests/smoke.py --image "$IMAGE"
+      - name: Publish the tested image
+        run: docker push "$IMAGE"
+      - name: Verify anonymous access
+        run: ./publish-ghcr.sh --check-public
+      - name: Release summary
+        run: |
+          printf 'Published and verified **%s**. Home Assistant can now download this version.\n' "$IMAGE" >> "$GITHUB_STEP_SUMMARY"
+      - name: Log out of GHCR
+        if: always()
+        run: docker logout ghcr.io

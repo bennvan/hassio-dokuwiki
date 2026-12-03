@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.18 — 2026-12-03
+
+- Migrate Bootstrap3's HTML processing to PHP's native HTML5 DOM parser for
+  faster rendering, including large pages that previously skipped styling.
+- Reduce layout shifts while DataTables controls, table entry counts, navbar
+  icons and page-navigation icons load.
+- Bundle custom Linklist with AND tag filters and inline output using spaces, commas,
+  pipes or semicolons.
+- Refresh Add New Page, Include, NSPages, PageRedirect and SearchIndex to the latest versions.
+
+Existing settings and content are unchanged. No development pages, media,
+accounts or databases are included.
+
 ## 0.1.17 — 2026-12-02
 
 - Apply Home Assistant’s timezone to PHP at startup, fixing approval and other
