@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.19 — 2026-12-07
+
+- Fix excessive space below ordinary tables when section-edit buttons are shown,
+  preserving table edit markers and equal-height card grids.
+- Add optional Linklist empty-result messages with `none:"No documents"`, including
+  filtered and inline lists and PDF output.
+
+Existing settings and content are unchanged.
+
 ## 0.1.18 — 2026-12-03
 
 - Migrate Bootstrap3's HTML processing to PHP's native HTML5 DOM parser for

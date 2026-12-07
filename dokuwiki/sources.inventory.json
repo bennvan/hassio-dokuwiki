@@ -49,13 +49,13 @@
     },
     {
       "path": "lib/plugins/bootswrapper",
-      "tree_sha256": "bd69d83a9a8a4147f6b39cb3e3a2b119c67f38949b404fb30ff9ad5976c7736e",
+      "tree_sha256": "882326261068e7b63844fe7ecdb0f986290156a5b3f72b1a4b829b1574dbb59a",
       "repository": "https://github.com/bennvan/dokuwiki-plugin-bootswrapper.git",
-      "commit": "9163615fb9c59febfdb5e33598efc60b70fd1376",
+      "commit": "bd8d87981076ceef9958343631e1f1de45ac7e5b",
       "worktree_clean": true,
       "status": "archive-verified-against-installed-code",
-      "archive_url": "https://api.github.com/repos/bennvan/dokuwiki-plugin-bootswrapper/zipball/9163615fb9c59febfdb5e33598efc60b70fd1376",
-      "archive_sha256": "459dbed4bbe4fadaef0fd4a04d5e94e576ab9af70d9de2de2796096fee596444"
+      "archive_url": "https://api.github.com/repos/bennvan/dokuwiki-plugin-bootswrapper/zipball/bd8d87981076ceef9958343631e1f1de45ac7e5b",
+      "archive_sha256": "f003c8fb8d4f19204bf82bf91498a6f192d5c99fbae865b6e6b5c332c26e7b54"
     },
     {
       "path": "lib/plugins/bureaucracy",
@@ -269,13 +269,13 @@
     },
     {
       "path": "lib/plugins/linklist",
-      "tree_sha256": "195592cd3b5a50ec3cb638be10b72c6b700dff3b7da6a1eabff116a9261accf8",
+      "tree_sha256": "30628fdc906ba4df4cdbf0dcc25665087add7ad8140bf5f5142b25ef3a8a2638",
       "repository": "https://github.com/bennvan/dokuwiki-plugin-linklist.git",
-      "commit": "5c87a7f2d0f70320e55faa6892ac1e4064588ac7",
+      "commit": "930075e5f099739e2e0e30f526dac219ef91b9f8",
       "worktree_clean": true,
       "status": "archive-verified-against-installed-code",
-      "archive_url": "https://api.github.com/repos/bennvan/dokuwiki-plugin-linklist/zipball/5c87a7f2d0f70320e55faa6892ac1e4064588ac7",
-      "archive_sha256": "03fa480d4e404581426f1762edaf4df130135d046874f1a07d354786304c6336"
+      "archive_url": "https://api.github.com/repos/bennvan/dokuwiki-plugin-linklist/zipball/930075e5f099739e2e0e30f526dac219ef91b9f8",
+      "archive_sha256": "a2fb9cec72195248579888f6e64299a8395084faf67a8fc2e90a531105b90db2"
     },
     {
       "path": "lib/plugins/loglog",
@@ -483,13 +483,13 @@
     },
     {
       "path": "lib/tpl/bootstrap3",
-      "tree_sha256": "088ce3a3ee34c57f36828c1bf2e783ce08537c514dd9caafdcb891976ba0a0dd",
+      "tree_sha256": "ca37191efa3cd09dd351eaf4d5e49be27d1acf903cc20d6e313800013ba862f8",
       "repository": "https://github.com/bennvan/dokuwiki-template-bootstrap3.git",
-      "commit": "812f3a0a553641d00cc899508846a4577950d3ac",
+      "commit": "b9aceedac2afacb11c3fd8c3cc65bf23ed802e42",
       "worktree_clean": true,
       "status": "archive-verified-against-installed-code",
-      "archive_url": "https://api.github.com/repos/bennvan/dokuwiki-template-bootstrap3/zipball/812f3a0a553641d00cc899508846a4577950d3ac",
-      "archive_sha256": "a7200f0c72fdad229eb4ddc5b5036768075b9545b9d80ed9e58a74365de1c327"
+      "archive_url": "https://api.github.com/repos/bennvan/dokuwiki-template-bootstrap3/zipball/b9aceedac2afacb11c3fd8c3cc65bf23ed802e42",
+      "archive_sha256": "9d6f9e6aee9853495673914641b5aae0033d57c8248f32783b493450a96ba47f"
     }
   ]
 }
