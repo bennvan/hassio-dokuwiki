@@ -6,12 +6,15 @@ This tool does not resolve floating upstream URLs into guessed release versions.
 """
 import argparse
 import hashlib
+import http.client
 import json
 import re
 import shutil
 import subprocess
 import tarfile
 import tempfile
+import time
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -171,6 +174,27 @@ def check_release(data):
                          + '\n'.join(pending))
 
 
+def download_archive(url, path):
+    """Retry temporary transport failures, never checksum or permanent HTTP errors."""
+    for attempt in range(1, 4):
+        print(f'Downloading {url} (attempt {attempt}/3)', flush=True)
+        request = urllib.request.Request(url, headers={'User-Agent': 'hassio-dokuwiki-builder'})
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response, path.open('wb') as target:
+                shutil.copyfileobj(response, target)
+            return
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead) as error:
+            path.unlink(missing_ok=True)
+            transient = not isinstance(error, urllib.error.HTTPError) or error.code in (
+                408, 429, 500, 502, 503, 504
+            )
+            if not transient or attempt == 3:
+                raise RuntimeError(f'Archive download failed: {url} (attempt {attempt}/3): {error}') from error
+            delay = 2 ** attempt
+            print(f'Download interrupted: {error}. Retrying in {delay}s.', flush=True)
+            time.sleep(delay)
+
+
 def assemble(output, archive_cache=None):
     """Release builds fetch only reviewed, checksum-pinned source archives."""
     data = json.loads((ADDON / 'sources.inventory.json').read_text())
@@ -187,11 +211,9 @@ def assemble(output, archive_cache=None):
                 path = cached
             else:
                 path = cache / name
-                request = urllib.request.Request(url, headers={'User-Agent': 'hassio-dokuwiki-builder'})
-                with urllib.request.urlopen(request, timeout=120) as response, path.open('wb') as target:
-                    shutil.copyfileobj(response, target)
+                download_archive(url, path)
             if sha256(path) != digest:
-                raise ValueError(f'Archive checksum mismatch: {name}')
+                raise ValueError(f'Archive checksum mismatch: {name} ({url})')
             if archive_cache and path != cached:
                 archive_cache.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, cached)

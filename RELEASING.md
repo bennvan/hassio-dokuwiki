@@ -100,6 +100,9 @@ One-time setup for an existing GHCR package:
 - GitHub documents this access model in
   [Publishing packages with GitHub Actions](https://docs.github.com/en/packages/managing-github-packages-using-github-actions-workflows/publishing-and-installing-a-package-with-github-actions).
 
+Source downloads log their URL and retry transient network/server failures up to
+three times. Archive checksum mismatches still fail immediately.
+
 If a run fails before publication, fix the issue and rerun it. For changes pushed
 without another version bump, use **Actions → Publish GHCR image → Run workflow**
 on `main` to build the current release. If the image already exists, the workflow
