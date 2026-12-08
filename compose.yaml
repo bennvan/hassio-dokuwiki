@@ -2,7 +2,7 @@ services:
   wiki:
     build:
       context: ./dokuwiki
-    image: hassio-dokuwiki:0.1.20
+    image: hassio-dokuwiki:0.1.21
     environment:
       TZ: "${TZ:-UTC}"
     ports:

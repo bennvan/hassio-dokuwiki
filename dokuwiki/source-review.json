@@ -201,5 +201,14 @@
   {
     "component": "vshare",
     "result": "verified"
+  },
+  {
+    "component": "dokuwiki-core",
+    "result": "verified",
+    "release": "0.1.21",
+    "version": "2026-07-14d",
+    "archive_url": "https://github.com/dokuwiki/dokuwiki/releases/download/release-2026-07-14d/dokuwiki-2026-07-14d.tgz",
+    "archive_sha256": "7fcbffd115f53155525f243e591b492198df47c7244fc67a47cbe767e4a608b1",
+    "notes": "SHA-256 matches the official GitHub release asset digest. Compared with the verified 2026-07-14c archive: only doku.php and VERSION changed; both installed in the development wiki after confirming no local edits."
   }
 ]

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.21 — 2026-12-08
+
+- Update DokuWiki to 2026-07-14d "Mort" (57.4), fixing reflected XSS
+  through the historical-page `at` parameter.
+
 ## 0.1.20 — 2026-12-08
 
 - Prevent DataTables search, entry-count and pagination controls shifting page
@@ -9,16 +14,12 @@
 - Keep card shadows and upward hover movement visible in scrolling grids,
   preserving equal-height cards and narrow-screen scrolling.
 
-Existing settings and content are unchanged.
-
 ## 0.1.19 — 2026-12-07
 
 - Fix excessive space below ordinary tables when section-edit buttons are shown,
   preserving table edit markers and equal-height card grids.
 - Add optional Linklist empty-result messages with `none:"No documents"`, including
   filtered and inline lists and PDF output.
-
-Existing settings and content are unchanged.
 
 ## 0.1.18 — 2026-12-03
 
@@ -29,9 +30,6 @@ Existing settings and content are unchanged.
 - Bundle custom Linklist with AND tag filters and inline output using spaces, commas,
   pipes or semicolons.
 - Refresh Add New Page, Include, NSPages, PageRedirect and SearchIndex to the latest versions.
-
-Existing settings and content are unchanged. No development pages, media,
-accounts or databases are included.
 
 ## 0.1.17 — 2026-12-02
 
@@ -49,16 +47,11 @@ Refresh cached wiki pages if previously rendered dates still show UTC.
 - Apply the icon colour in browser and PDF output without changing the title,
   border or background colour. Existing defaults and icon sizing are preserved.
 
-Existing settings and content are unchanged.
-
 ## 0.1.15 — 2026-11-24
 
 - Darken BootsWrapper light badges to `#ebebeb`.
 - Bundle SPLRegistry, disabled by default on fresh installs and upgrades; owners
   can enable it through Extension Manager. Explicit existing choices are preserved.
-
-Existing settings and content are unchanged. No development pages, media or
-registry data are included.
 
 ## 0.1.14 — 2026-11-07
 
@@ -66,16 +59,11 @@ registry data are included.
   footers to fill the remaining space while keeping section-edit buttons clear.
 - Preserve responsive card wrapping and minimum widths.
 
-Existing settings and content are unchanged.
-
 ## 0.1.13 — 2026-11-05
 
 - Use the configured wiki title in contributor email subjects, in both the
   contributor popovers and the Show All list. Encode the subject correctly
   for titles containing spaces, quotes, ampersands or non-ASCII characters.
-
-Existing settings and content are unchanged.
-
 
 ## 0.1.12 — 2026-11-05
 
@@ -87,10 +75,6 @@ Existing settings and content are unchanged.
   when parsing BootsWrapper attributes. Browser and PDF thumbnails retain
   their requested size.
 
-Existing settings and content are unchanged; page syntax is not migrated
-automatically. No development pages, media or configuration are included.
-
-
 ## 0.1.11 — 2026-11-05
 
 - Accept Icons-plugin identifiers as card thumbnails, for example
@@ -101,10 +85,6 @@ automatically. No development pages, media or configuration are included.
   their edit buttons so they do not cause vertical scrolling.
 - Improve responsive callout icon spacing and add more space below callout titles
   in browser and PDF output.
-
-Existing settings and content are unchanged. No user stylesheet, development
-pages, media, templates or databases are included.
-
 
 ## 0.1.10 — 2026-11-05
 
@@ -121,10 +101,9 @@ pages, media, templates or databases are included.
 - Bundle upstream DenyActions. Fresh installations restrict `diff`, `revisions`
   and `recent` to editors, while retaining direct revision access for Approve.
 
-Existing installations keep their settings. Configure DenyActions manually if
+Configure DenyActions manually if 
 wanted; see DOCS.md. DW2PDF remains disabled by default on fresh installations.
 No development templates, fonts, pages, media or databases are imported.
-
 
 ## 0.1.9 — 2026-11-04
 
@@ -146,9 +125,6 @@ No development templates, fonts, pages, media or databases are imported.
   enlarged; centre-cropping to a square and PNG conversion are retained.
 - Update the profile photo help text to explain the size limit.
 
-Existing avatars are unchanged. Re-upload the original photo to replace an avatar
-that was enlarged by an earlier release.
-
 ## 0.1.6 — 2026-11-04
 
 - Add the Add New Page plugin.
@@ -168,9 +144,6 @@ that was enlarged by an earlier release.
   thumbnails for navigation, contributors and tooltips. Existing photos are kept.
 - Show `TBD` for approval variables on unapproved draft revisions; approved
   revisions keep their approval metadata.
-
-Starter content/settings apply only to new installations. Existing pages, media,
-accounts, approval databases and configuration are never overwritten.
 
 ## 0.1.5 — 2026-11-03
 

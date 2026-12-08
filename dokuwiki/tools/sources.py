@@ -20,8 +20,8 @@ import zipfile
 from pathlib import Path
 
 ADDON = Path(__file__).resolve().parents[1]
-CORE_VERSION = '2026-07-14c'
-CORE_SHA256 = '7e9b4dcb5ecb91a57f71b9b77dcec7bcf929959881464796611349ed1d183176'
+CORE_VERSION = '2026-07-14d'
+CORE_SHA256 = '7fcbffd115f53155525f243e591b492198df47c7244fc67a47cbe767e4a608b1'
 CORE_URL = ('https://github.com/dokuwiki/dokuwiki/releases/download/'
             f'release-{CORE_VERSION}/dokuwiki-{CORE_VERSION}.tgz')
 CORE_PLUGINS = set('acl authad authldap authpdo authplain config extension info '
@@ -63,7 +63,7 @@ def git(root, *args):
 
 
 def inventory(wiki):
-    if (wiki / 'VERSION').read_text().strip() != '2026-07-14c "Mort"':
+    if (wiki / 'VERSION').read_text().strip() != '2026-07-14d "Mort"':
         raise ValueError('Update the pinned core version and checksum before packaging another version.')
     components = []
     for category in ('plugins', 'tpl'):
