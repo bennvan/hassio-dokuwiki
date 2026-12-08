@@ -1,6 +1,6 @@
 name: DokuWiki
 description: DokuWiki with Bootstrap3 and curated plugins
-version: 0.1.19
+version: 0.1.20
 slug: dokuwiki
 url: https://github.com/bennvan/hassio-dokuwiki
 image: ghcr.io/bennvan/hassio-dokuwiki
